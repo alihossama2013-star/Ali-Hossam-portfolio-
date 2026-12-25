@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project item",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "liveUrl": { "type": "string" },
+        "githubUrl": { "type": "string" },
+        "tags": { "type": "array" },
+        "thumbnail": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "liveUrl"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Portfolio blog post",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["title"]
+    },
+    "ContentDoc": {
+      "title": "ContentDoc",
+      "description": "Site content settings, overrides, timeline, and hero content",
+      "type": "object",
+      "properties": {
+        "data": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "$ref": "#/entities/Project"
+    },
+    "/blogPosts/{postId}": {
+      "$ref": "#/entities/BlogPost"
+    },
+    "/content/{docId}": {
+      "$ref": "#/entities/ContentDoc"
+    }
+  }
+}

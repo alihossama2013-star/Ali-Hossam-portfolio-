@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Portfolio site content, projects, and blog posts
+    // Public read access for everyone so visitors see all updates
+    // Write access allowed for admin updates
+    match /content/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /blogPosts/{postId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

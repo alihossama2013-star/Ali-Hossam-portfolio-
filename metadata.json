@@ -1,0 +1,8 @@
+{
+  "name": "Ali Hossam Portfolio",
+  "description": "Portfolio of Ali Hossam — 12-year-old web developer and AI builder from Egypt",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
