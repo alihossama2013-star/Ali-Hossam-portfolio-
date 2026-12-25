@@ -389,6 +389,7 @@ nav.admin-offset { top: 44px; }
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   z-index: 998;
+  padding-top: var(--nav-h);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -403,7 +404,7 @@ nav.admin-offset { top: 44px; }
 }
 .mobile-menu-close {
   position: absolute;
-  top: 1.25rem; right: 1.25rem;
+  top: calc(var(--nav-h) + 1rem); right: 1.25rem;
   background: rgba(232, 239, 243, 0.08);
   border: 1px solid rgba(232, 239, 243, 0.24);
   border-radius: 10px;
@@ -1765,12 +1766,12 @@ section, footer {
   </div>
   <div class="nav-right">
     <button class="lang-btn" onclick="toggleLang()" id="lang-btn">EN | عر</button>
-    <button class="hamburger" onclick="openMenu()" aria-label="Open menu">☰</button>
+    <button class="hamburger" id="menu-toggle-btn" type="button" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
   </div>
 </nav>
 
 <!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobile-menu">
+<div class="mobile-menu" id="mobile-menu" onclick="if(event.target===this) closeMenu()">
   <button class="mobile-menu-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
   <a href="#about"    onclick="closeMenu()" data-en="About"    data-ar="عني">About</a>
   <a href="#projects" onclick="closeMenu()" data-en="Projects" data-ar="مشاريعي">Projects</a>
@@ -2527,8 +2528,31 @@ function toggleLang() {
 /* ═══════════════════════════════════════════════
    NAVIGATION
    ═══════════════════════════════════════════════ */
-function openMenu()  { document.getElementById('mobile-menu').classList.add('open'); }
-function closeMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+function syncMenuButton(isOpen) {
+  const btn = document.getElementById('menu-toggle-btn');
+  if (!btn) return;
+  btn.textContent = isOpen ? '✕' : '☰';
+  btn.setAttribute('aria-expanded', String(isOpen));
+  btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+}
+function openMenu() {
+  const menu = document.getElementById('mobile-menu');
+  if (!menu) return;
+  menu.classList.add('open');
+  syncMenuButton(true);
+}
+function closeMenu() {
+  const menu = document.getElementById('mobile-menu');
+  if (!menu) return;
+  menu.classList.remove('open');
+  syncMenuButton(false);
+}
+function toggleMenu() {
+  const menu = document.getElementById('mobile-menu');
+  if (!menu) return;
+  if (menu.classList.contains('open')) closeMenu();
+  else openMenu();
+}
 
 // Active nav link on scroll
 const navLinks = document.querySelectorAll('.nav-links a');
@@ -2566,6 +2590,7 @@ document.addEventListener('keydown', e => {
     document.getElementById('pwd-input').value = '';
     closePanel();
     closeImageImporter();
+    closeMenu();
   }
 });
 document.addEventListener('keyup', e => { delete keys[e.key]; });
